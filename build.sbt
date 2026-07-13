@@ -11,10 +11,10 @@ lazy val root = (project in file("."))
     // ── Maven Central metadata ──────────────────────────────────────────────
     description := "Native Scala/Spark implementation of the Prophet algorithm for time-series forecasting and anomaly detection",
     licenses    := Seq("Apache-2.0" -> url("https://www.apache.org/licenses/LICENSE-2.0")),
-    homepage    := Some(url("https://github.com/diegoruotolo/HelterSkelter")),
+    homepage    := Some(url("https://github.com/AmadeusITGroup/HelterSkelter")),
     scmInfo := Some(ScmInfo(
-      url("https://github.com/diegoruotolo/HelterSkelter"),
-      "scm:git@github.com:diegoruotolo/HelterSkelter.git"
+      url("https://github.com/AmadeusITGroup/HelterSkelter"),
+      "scm:git@github.com:AmadeusITGroup/HelterSkelter.git"
     )),
     developers := List(
       Developer(
@@ -106,6 +106,22 @@ lazy val root = (project in file("."))
     Test / fork := true,
     Test / javaOptions ++= Seq(
       "-Xms1G",
-      "-Xmx4G"
+      "-Xmx4G",
+      // Spark 3.x accesses internal JDK classes that Java 17 seals by default.
+      // These flags re-open the required packages to unnamed modules (i.e. classpath code).
+      "--add-exports=java.base/sun.nio.ch=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+      "--add-opens=java.base/java.io=ALL-UNNAMED",
+      "--add-opens=java.base/java.net=ALL-UNNAMED",
+      "--add-opens=java.base/java.nio=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
+      "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
     )
   )
