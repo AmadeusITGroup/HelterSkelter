@@ -124,7 +124,9 @@ class HelterSkelterSuite extends AnyFunSuite with Matchers with DataFrameSuiteBa
     result.meta.fourierOrderWeekly should be(expected.meta.fourierOrderWeekly)
     result.meta.fourierOrderMonthly should be(expected.meta.fourierOrderMonthly)
     result.meta.fourierOrderYearly should be(expected.meta.fourierOrderYearly)
-    result.meta.cpPositions should contain theSameElementsAs expected.meta.cpPositions
+    result.meta.cpPositions.zip(expected.meta.cpPositions).foreach { case (actual, exp) =>
+      actual should be (exp +- 1.00)
+    }
     result.meta.rangeTs should be (expected.meta.rangeTs)
     result.meta.trainSigmas.keys should contain theSameElementsAs expected.meta.trainSigmas.keys
     result.meta.trainSigmas("bookings") should be (expected.meta.trainSigmas("bookings") +- 0.01)

@@ -168,6 +168,14 @@ For each metric `X`, the scoring phase appends the following columns:
 
 ---
 
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to open issues, set up your development environment, and submit pull requests.
+
+This project is licensed under the [Apache License 2.0](LICENSE).
+
+---
+
 ## References
 
 - 📐 [Mathematical Foundation](./docs/MathematicalFoundation.md)
