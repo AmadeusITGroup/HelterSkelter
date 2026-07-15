@@ -97,7 +97,7 @@ lazy val root = (project in file("."))
         "org.apache.logging.log4j" % "log4j-core" % "2.25.4",
 
         // Testing framework
-        "org.scalatest" %% "scalatest" % "3.2.18" % Test,
+        "org.scalatest" %% "scalatest" % "3.2.20" % Test,
         "com.holdenkarau" %% "spark-testing-base" % s"${sparkVersion}_1.5.3" % Test
       )
     },
