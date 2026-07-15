@@ -6,7 +6,7 @@ import sbtrelease.ReleasePlugin.autoImport._
 lazy val root = (project in file("."))
   .settings(
     name         := "helter-skelter",
-    organization := "io.github.diegoruotolo",
+    organization := "com.amadeus",
 
     // ── Maven Central metadata ──────────────────────────────────────────────
     description := "Native Scala/Spark implementation of the Prophet algorithm for time-series forecasting and anomaly detection",
@@ -106,22 +106,27 @@ lazy val root = (project in file("."))
     Test / fork := true,
     Test / javaOptions ++= Seq(
       "-Xms1G",
-      "-Xmx4G",
-      // Spark 3.x accesses internal JDK classes that Java 17 seals by default.
-      // These flags re-open the required packages to unnamed modules (i.e. classpath code).
-      "--add-exports=java.base/sun.nio.ch=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
-      "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-      "--add-opens=java.base/java.io=ALL-UNNAMED",
-      "--add-opens=java.base/java.net=ALL-UNNAMED",
-      "--add-opens=java.base/java.nio=ALL-UNNAMED",
-      "--add-opens=java.base/java.util=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
-      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
-      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
-      "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
-      "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
-    )
+      "-Xmx4G"
+    ) ++ {
+      // --add-exports / --add-opens are Java 9+ flags only; Java 8 (version "1.8.x") rejects them
+      if (sys.props.getOrElse("java.version", "").startsWith("1.")) Seq.empty
+      else Seq(
+        // Spark 3.x accesses internal JDK classes that Java 17 seals by default.
+        // These flags re-open the required packages to unnamed modules (i.e. classpath code).
+        "--add-exports=java.base/sun.nio.ch=ALL-UNNAMED",
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+        "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+        "--add-opens=java.base/java.io=ALL-UNNAMED",
+        "--add-opens=java.base/java.net=ALL-UNNAMED",
+        "--add-opens=java.base/java.nio=ALL-UNNAMED",
+        "--add-opens=java.base/java.util=ALL-UNNAMED",
+        "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
+        "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+        "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+        "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+        "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
+        "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
+      )
+    }
   )

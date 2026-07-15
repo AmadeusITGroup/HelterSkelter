@@ -1,4 +1,4 @@
-package io.github.diegoruotolo.spark.ml.hs
+package com.amadeus.helterskelter
 
 import org.apache.spark.sql.{DataFrame, SparkSession}
 
@@ -13,22 +13,22 @@ object HSTestData {
   /**
    * The starting timestamp for the synthetic training data, set to January 1, 2025, at 00:00:00.
    */
-  private[hs] val START_TIME = LocalDateTime.of(2025, 1, 1, 0, 0, 0)
+  private[helterskelter] val START_TIME = LocalDateTime.of(2025, 1, 1, 0, 0, 0)
 
   /**
    * DateTimeFormatter to format timestamps in the pattern "yyyy-MM-dd HH:mm:ss".
    */
-  private[hs] val dtFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+  private[helterskelter] val dtFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
 
   /**
    * Path to the pre-trained model used for testing.
    */
-  private[hs] val testModelPath = "src/test/resources/hsmodel"
+  private[helterskelter] val testModelPath = "src/test/resources/hsmodel"
 
   /**
    * Set of metrics used in the synthetic test data.
    */
-  private[hs] val testMetrics = Set("bookings", "searches")
+  private[helterskelter] val testMetrics = Set("bookings", "searches")
 
   /**
    * Builds a small synthetic training DataFrame: 72 hours (3 days) of hourly data.
@@ -39,7 +39,7 @@ object HSTestData {
    * @param spark implicit SparkSession
    * @return DataFrame with 72 rows of hourly data for training
    */
-  private[hs] def buildDfToTrain()(implicit spark: SparkSession): DataFrame = {
+  private[helterskelter] def buildDfToTrain()(implicit spark: SparkSession): DataFrame = {
     val rng = new scala.util.Random(42) // fixed seed for reproducibility
     val rows = (0 until 72).map { hour =>
       val ts = START_TIME.plusHours(hour).format(dtFormatter)
@@ -59,7 +59,7 @@ object HSTestData {
    * @param spark implicit SparkSession
    * @return DataFrame with 6 rows of hourly data for scoring
    */
-  private[hs] def buildDfToPredict()(implicit spark: SparkSession): DataFrame = {
+  private[helterskelter] def buildDfToPredict()(implicit spark: SparkSession): DataFrame = {
     val rows = (72 until 78).map { hour =>
       val ts = START_TIME.plusHours(hour).format(dtFormatter)
       val bookings = 100 + hour
@@ -77,7 +77,7 @@ object HSTestData {
    * @param spark implicit SparkSession
    * @return HSModel containing the trained PipelineModel and HSMeta
    */
-  private[hs] def loadTestModel()(implicit spark: SparkSession): HSModel = {
+  private[helterskelter] def loadTestModel()(implicit spark: SparkSession): HSModel = {
     HSModelStore.load(testModelPath)
   }
 

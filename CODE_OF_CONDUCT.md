@@ -55,12 +55,10 @@ an individual is officially representing the community in public spaces.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported by opening a
-[GitHub Security Advisory](https://github.com/diegoruotolo/HelterSkelter/security/advisories/new)
-(for private reporting) or by contacting the maintainer directly through GitHub.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at 
+[opensource@amadeus.com](mailto:opensource@amadeus.com). All complaints will be reviewed and investigated promptly and fairly.
 
-All complaints will be reviewed and investigated promptly and fairly.
+All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
 ## Enforcement Guidelines
 
