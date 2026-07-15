@@ -16,3 +16,7 @@ updates:
     ignore:
       # Do not bump the sbt binary version itself (managed manually in project/build.properties)
       - dependency-name: "org.scala-sbt:sbt"
+      # Do not bump the Scala version (managed manually in build.sbt)
+      - dependency-name: "org.scala-lang:scala-library"
+      - dependency-name: "org.scala-lang:scala-compiler"
+      - dependency-name: "org.scala-lang:scala-reflect"
