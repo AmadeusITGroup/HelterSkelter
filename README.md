@@ -52,17 +52,21 @@ Helter Skelter:
 
 ### Installation
 
-**sbt**
+[![Maven Central](https://img.shields.io/maven-central/v/com.amadeus/helter-skelter_2.12.svg?label=Maven%20Central)](https://search.maven.org/artifact/com.amadeus/helter-skelter_2.12)
+
+Replace `<version>` below with the version shown in the badge above.
+
+**sbt** — the `%%` operator automatically appends the correct Scala binary version suffix.
 ```scala
-libraryDependencies += "io.github.diegoruotolo" %% "helter-skelter" % "0.0.1"
+libraryDependencies += "com.amadeus" %% "helter-skelter" % "<version>"
 ```
 
 **Maven**
 ```xml
 <dependency>
-    <groupId>io.github.diegoruotolo</groupId>
+    <groupId>com.amadeus</groupId>
     <artifactId>helter-skelter_2.12</artifactId>
-    <version>0.0.1</version>
+    <version><version></version>
 </dependency>
 ```
 

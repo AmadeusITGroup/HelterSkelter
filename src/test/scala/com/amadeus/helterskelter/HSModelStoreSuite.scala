@@ -1,4 +1,4 @@
-package io.github.diegoruotolo.spark.ml.hs
+package com.amadeus.helterskelter
 
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import HSModelStore.{META_DIR, MODEL_DIR}

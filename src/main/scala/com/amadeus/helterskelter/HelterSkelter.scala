@@ -1,6 +1,6 @@
-package io.github.diegoruotolo.spark.ml.hs
+package com.amadeus.helterskelter
 
-import io.github.diegoruotolo.spark.ml.hs.HSModelStore.{load, store}
+import HSModelStore.{load, store}
 import org.apache.log4j.{LogManager, Logger}
 import org.apache.spark.ml.Pipeline
 import org.apache.spark.ml.feature.VectorAssembler
