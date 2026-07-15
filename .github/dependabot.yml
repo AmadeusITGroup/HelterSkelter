@@ -13,3 +13,6 @@ updates:
       interval: "weekly"
     labels:
       - "dependencies"
+    ignore:
+      # Do not bump the sbt binary version itself (managed manually in project/build.properties)
+      - dependency-name: "org.scala-sbt:sbt"
