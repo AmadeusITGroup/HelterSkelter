@@ -93,7 +93,7 @@ lazy val root = (project in file("."))
         "org.apache.spark" %% "spark-mllib" % sparkVersion % Provided,
 
         // Logging
-        "org.apache.logging.log4j" % "log4j-api"  % "2.25.4",
+        "org.apache.logging.log4j" % "log4j-api"  % "2.26.1",
         "org.apache.logging.log4j" % "log4j-core" % "2.25.4",
 
         // Testing framework
