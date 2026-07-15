@@ -58,7 +58,7 @@ lazy val root = (project in file("."))
     ),
 
     // 1. Define the primary Scala version and the supported cross-build versions
-    scalaVersion := "2.12.19",
+    scalaVersion := "3.8.4",
     crossScalaVersions := Seq("2.12.19", "2.13.12"),
 
     // 2. Dynamic Java target compilation based on the active Scala version
