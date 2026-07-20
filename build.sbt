@@ -41,21 +41,6 @@ lazy val root = (project in file("."))
     // ── sbt-release configuration ──────────────────────────────────────────
     // Cross-publish both Scala versions on release
     releaseCrossBuild := true,
-    releaseProcess := Seq[ReleaseStep](
-      checkSnapshotDependencies,
-      inquireVersions,
-      runClean,
-      runTest,
-      setReleaseVersion,
-      commitReleaseVersion,
-      tagRelease,
-      releaseStepCommand("sonatypeBundleClean"),
-      releaseStepCommandAndRemaining("+publishSigned"),
-      releaseStepCommand("sonatypeCentralUpload"),
-      setNextVersion,
-      commitNextVersion,
-      pushChanges
-    ),
 
     // 1. Define the primary Scala version and the supported cross-build versions
     scalaVersion := "2.12.19",
