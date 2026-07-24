@@ -26,11 +26,11 @@ lazy val root = (project in file("."))
     ),
 
     // ── Sonatype / Maven Central publishing ────────────────��───────────────
-    sonatypeCredentialHost := "central.sonatype.com",
-    sonatypeRepository     := "https://central.sonatype.com/api/v1/publisher",
-    publishTo              := sonatypePublishToBundle.value,
-    publishMavenStyle      := true,
-    sonatypeTimeoutMillis := 600000,  // 10 minutes (default is ~60s)
+//    sonatypeCredentialHost := "central.sonatype.com",
+//    sonatypeRepository     := "https://central.sonatype.com/api/v1/publisher",
+//    publishTo              := sonatypePublishToBundle.value,
+//    publishMavenStyle      := true,
+//    sonatypeTimeoutMillis := 600000,  // 10 minutes (default is ~60s)
 
     // Do not publish test artifacts
     Test / publishArtifact := false,
