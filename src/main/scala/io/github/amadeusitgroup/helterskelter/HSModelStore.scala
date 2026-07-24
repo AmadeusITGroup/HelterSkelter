@@ -1,4 +1,4 @@
-package com.amadeus.helterskelter
+package io.github.amadeusitgroup.helterskelter
 
 import org.apache.log4j.{LogManager, Logger}
 import org.apache.spark.ml.PipelineModel

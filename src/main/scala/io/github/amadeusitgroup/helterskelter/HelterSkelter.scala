@@ -1,4 +1,4 @@
-package com.amadeus.helterskelter
+package io.github.amadeusitgroup.helterskelter
 
 import HSModelStore.{load, store}
 import org.apache.log4j.{LogManager, Logger}

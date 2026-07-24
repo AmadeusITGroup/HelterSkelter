@@ -1,4 +1,4 @@
-package com.amadeus.helterskelter
+package io.github.amadeusitgroup.helterskelter
 
 import com.holdenkarau.spark.testing.DataFrameSuiteBase
 import HSModelStore.{META_DIR, MODEL_DIR}

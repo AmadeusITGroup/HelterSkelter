@@ -6,7 +6,7 @@ import sbtrelease.ReleasePlugin.autoImport._
 lazy val root = (project in file("."))
   .settings(
     name         := "helter-skelter",
-    organization := "com.amadeus",
+    organization := "io.github.amadeusitgroup",
 
     // ── Maven Central metadata ──────────────────────────────────────────────
     description := "Native Scala/Spark implementation of the Prophet algorithm for time-series forecasting and anomaly detection",

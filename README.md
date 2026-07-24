@@ -52,19 +52,19 @@ Helter Skelter:
 
 ### Installation
 
-[![Maven Central](https://img.shields.io/maven-central/v/com.amadeus/helter-skelter_2.12.svg?label=Maven%20Central)](https://search.maven.org/artifact/com.amadeus/helter-skelter_2.12)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.amadeusitgroup/helter-skelter_2.12.svg?label=Maven%20Central)](https://search.maven.org/artifact/io.github.amadeusitgroup/helter-skelter_2.12)
 
 Replace `<version>` below with the version shown in the badge above.
 
 **sbt** — the `%%` operator automatically appends the correct Scala binary version suffix.
 ```scala
-libraryDependencies += "com.amadeus" %% "helter-skelter" % "<version>"
+libraryDependencies += "io.github.amadeusitgroup" %% "helter-skelter" % "<version>"
 ```
 
 **Maven**
 ```xml
 <dependency>
-    <groupId>com.amadeus</groupId>
+    <groupId>io.github.amadeusitgroup</groupId>
     <artifactId>helter-skelter_2.12</artifactId>
     <version><version></version>
 </dependency>
@@ -79,7 +79,6 @@ libraryDependencies += "com.amadeus" %% "helter-skelter" % "<version>"
 
 ```scala
 import org.apache.spark.sql.SparkSession
-import com.amadeus.helterskelter._
 
 object HelterSkelterExample {
 
@@ -97,7 +96,7 @@ object HelterSkelterExample {
     // ======================================================
     // 1. TRAINING PHASE (Batch job - typically scheduled)
     // ======================================================
-    
+
     // Read the historical data for training (must include the monitored metrics and a timestamp column)
     val historicalDataDf = spark.read.parquet("hdfs:///analytics/history")
 
@@ -109,8 +108,8 @@ object HelterSkelterExample {
     val model =
       HelterSkelter.fit(
         historicDf = historicalDataDf,
-        valueCols  = monitoredMetrics,
-        config     = config
+        valueCols = monitoredMetrics,
+        config = config
       )
 
     // ======================================================
@@ -119,7 +118,7 @@ object HelterSkelterExample {
     val liveStreamDf =
       spark.readStream.parquet("hdfs:///analytics/live")
 
-   
+
     val scoredMetricsDf =
       HelterSkelter
         .predict(model = model,

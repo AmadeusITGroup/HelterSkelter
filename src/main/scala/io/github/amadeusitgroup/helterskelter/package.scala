@@ -1,4 +1,4 @@
-package com.amadeus.helterskelter
+package io.github.amadeusitgroup.helterskelter
 
 import org.apache.spark.ml.PipelineModel
 
